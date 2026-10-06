@@ -13,6 +13,7 @@ Seedance 3 API project for video generation through MuAPI, following the simple 
 - [MuAPI API keys](https://muapi.ai/access-keys) — Create and manage API keys.
 - [Seedance-2-API](https://github.com/Anil-matcha/Seedance-2-API) — Python SDK, MCP server, and runnable examples for Seedance 2.x.
 - [awesome-seedance-2.5-api-prompts](https://github.com/Anil-matcha/awesome-seedance-2.5-api-prompts) — Seedance 2.5 API guide and prompt examples.
+- [awesome-seedance-3-api-prompts](https://github.com/SamurAIGPT/awesome-seedance-3-api-prompts) — Seedance 3 prompt library and integration status.
 - [awesome-ai-video-models](https://github.com/Anil-matcha/awesome-ai-video-models) — Video model and API comparison hub.
 - [n8n-nodes-seedance2](https://github.com/Anil-matcha/n8n-nodes-seedance2) — Seedance generation nodes for n8n.
 - [seedance-2-mcp](https://github.com/Anil-matcha/seedance-2-mcp) — MCP tools for Seedance 2 generation.
