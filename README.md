@@ -6,7 +6,7 @@
 
 Seedance 3.0 API (Seedance 3 API) project for AI video generation through MuAPI, following the simple workflow of [Seedance-2-API](https://github.com/Anil-matcha/Seedance-2-API). Also tracks **Seedance 3.0 Spicy** (uncensored, relaxed-moderation) availability and how to get a **Seedance 3.0 API key**.
 
-> **Status:** Seedance 3.0 is listed as coming soon on [MuAPI](https://muapi.ai/seedance-3). No endpoint, model ID, price or parameter is documented here until MuAPI publishes them.
+> Generate Seedance 3.0 video from text, images, and reference media with one MuAPI key. Create a key at [muapi.ai/access-keys](https://muapi.ai/access-keys) and try the model at [muapi.ai/seedance-3](https://muapi.ai/seedance-3).
 
 ## Related Projects
 
@@ -25,21 +25,21 @@ Seedance 3.0 API (Seedance 3 API) project for AI video generation through MuAPI,
 
 ## 🚀 Seedance 3 API
 
-The SDK and API guide are being prepared for the Seedance 3 integration. The planned developer surface follows the familiar Seedance generation workflow:
+Seedance 3.0 uses the same asynchronous submit-and-poll workflow as every MuAPI video model:
 
-- **Text-to-Video** — create video from a natural-language prompt
-- **Image-to-Video** — animate a still image with a prompt
-- **Reference-guided generation** — guide scenes with supported reference media
-- **Async generation** — submit a task, poll for completion, and retrieve the result
-- **Python SDK and MCP** — use generation from scripts and AI assistants
+- **Text-to-Video** (`seedance-3-text-to-video`) — create video from a natural-language prompt
+- **Image-to-Video** (`seedance-3-image-to-video`) — animate a still image with a prompt
+- **Reference-to-Video** (`seedance-3-reference-to-video`) — guide scenes with image, video, and audio references (`images_list`, `videos_list`, `audios_list`)
+- **Async generation** — submit a task, poll for completion, and retrieve the result URL
+- **Python and MCP** — use generation from scripts and AI assistants
 
 ## ❓ Seedance 3.0 API FAQ
 
-**Is the Seedance 3.0 API available?** Not yet through MuAPI. It is listed as coming soon, and this repo will get SDK examples once endpoints are published.
+**Is the Seedance 3.0 API available?** Yes. Seedance 3 is available through MuAPI. See the [Seedance 3 page](https://muapi.ai/seedance-3).
 
-**How do I get a Seedance 3.0 API key?** Create a MuAPI account key at [muapi.ai/access-keys](https://muapi.ai/access-keys). Check the [Seedance 3 page](https://muapi.ai/seedance-3) for availability.
+**How do I get a Seedance 3.0 API key?** Create a MuAPI account key at [muapi.ai/access-keys](https://muapi.ai/access-keys) and send it as the `x-api-key` header.
 
-**Is there a Seedance 3.0 Spicy (uncensored) API?** "Spicy" is MuAPI's relaxed-moderation tier. A Seedance 3.0 Spicy route has not been announced. Relaxed-moderation Seedance works today via [Seedance 2.5 Spicy](https://github.com/Anil-matcha/Seedance-2.5-Spicy-API) and [Seedance 2 Spicy](https://github.com/Anil-matcha/Seedance-2-Spicy-API).
+**Is there a Seedance 3.0 Spicy (uncensored) API?** "Spicy" is MuAPI's relaxed-moderation tier. Relaxed-moderation Seedance is available via [Seedance 2.5 Spicy](https://github.com/Anil-matcha/Seedance-2.5-Spicy-API) and [Seedance 2 Spicy](https://github.com/Anil-matcha/Seedance-2-Spicy-API).
 
 > ⚠️ **Content policy notice**: "Spicy" means reduced automated content-safety filtering, not an anything-goes endpoint. Output must still comply with MuAPI's and the underlying provider's terms and applicable law. Do not generate content involving minors, non-consensual imagery, or other prohibited material.
 
@@ -50,10 +50,34 @@ git clone https://github.com/Anil-matcha/Seedance-3-API.git
 cd Seedance-3-API
 ```
 
-## 🔑 API access
+## 🔑 Quick start
 
-The SDK examples and API reference will be added alongside the Seedance 3 endpoint integration. For Seedance 2.0 and Seedance 2.5, see the working [Seedance-2-API](https://github.com/Anil-matcha/Seedance-2-API) project.
+```python
+import os, time, requests
 
+BASE = "https://api.muapi.ai/api/v1"
+HEADERS = {"x-api-key": os.environ["MUAPI_API_KEY"], "Content-Type": "application/json"}
+
+# 1. Submit
+r = requests.post(f"{BASE}/seedance-3-text-to-video", headers=HEADERS, json={
+    "prompt": "A cinematic tracking shot through a city park after rain, soft cloudy light, smooth camera movement",
+    "resolution": "1080p",
+    "duration": 5,
+    "aspect_ratio": "16:9",
+})
+request_id = r.json()["request_id"]
+
+# 2. Poll until done
+while True:
+    res = requests.get(f"{BASE}/predictions/{request_id}/result", headers=HEADERS).json()
+    if res["status"] in ("completed", "failed"):
+        break
+    time.sleep(5)
+
+print(res["outputs"][0])
+```
+
+For image-to-video, post to `seedance-3-image-to-video` and add `image_url`. For reference-to-video, post to `seedance-3-reference-to-video` with `images_list`, `videos_list`, and `audios_list`. See the [MuAPI video generation guide](https://muapi.ai/docs/video-generation) for the full workflow.
 
 <sub>Keywords: Seedance 3.0 API, Seedance 3 API, Seedance 3.0 API key, Seedance 3.0 Spicy, Seedance 3.0 Spicy API, uncensored Seedance 3.0, Seedance 3.0 text to video, Seedance 3.0 image to video.</sub>
 
