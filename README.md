@@ -1,4 +1,4 @@
-# Seedance 3.0 API & Seedance 3.0 Spicy API — Python SDK Project and Developer Guide
+# Seedance 3.0 API (Seedance 3 API) & Seedance 3.0 Spicy API — Python SDK and Developer Guide
 
 [![Powered by MuAPI](https://img.shields.io/badge/Powered%20by-MuAPI-6366f1?style=flat-square)](https://muapi.ai)
 [![GitHub stars](https://img.shields.io/github/stars/Anil-matcha/Seedance-3-API.svg)](https://github.com/Anil-matcha/Seedance-3-API/stargazers)
@@ -23,7 +23,7 @@ Seedance 3.0 API (Seedance 3 API) project for AI video generation through MuAPI,
 - [n8n-nodes-seedance2](https://github.com/Anil-matcha/n8n-nodes-seedance2) — Seedance generation nodes for n8n.
 - [seedance-2-mcp](https://github.com/Anil-matcha/seedance-2-mcp) — MCP tools for Seedance 2 generation.
 
-## 🚀 Seedance 3 API
+## 🚀 Seedance 3.0 API (Seedance 3 API)
 
 Seedance 3.0 uses the same asynchronous submit-and-poll workflow as every MuAPI video model:
 
@@ -34,6 +34,8 @@ Seedance 3.0 uses the same asynchronous submit-and-poll workflow as every MuAPI 
 - **Python and MCP** — use generation from scripts and AI assistants
 
 ## ❓ Seedance 3.0 API FAQ
+
+**What is Seedance 3.0 (Seedance 3)?** Seedance 3.0, also written Seedance 3, is ByteDance's Seedance video model generation, accessed here through the MuAPI API for text-to-video, image-to-video, and reference-to-video.
 
 **Is the Seedance 3.0 API available?** Yes. Seedance 3 is available through MuAPI. See the [Seedance 3 page](https://muapi.ai/seedance-3).
 
@@ -79,7 +81,7 @@ print(res["outputs"][0])
 
 For image-to-video, post to `seedance-3-image-to-video` and add `image_url`. For reference-to-video, post to `seedance-3-reference-to-video` with `images_list`, `videos_list`, and `audios_list`. See the [MuAPI video generation guide](https://muapi.ai/docs/video-generation) for the full workflow.
 
-<sub>Keywords: Seedance 3.0 API, Seedance 3 API, Seedance 3.0 API key, Seedance 3.0 Spicy, Seedance 3.0 Spicy API, uncensored Seedance 3.0, Seedance 3.0 text to video, Seedance 3.0 image to video.</sub>
+<sub>Keywords: Seedance 3.0, Seedance 3, Seedance 3.0 API, Seedance 3 API, Seedance 3.0 python, Seedance 3.0 MCP, Seedance 3.0 API key, Seedance 3.0 Spicy, Seedance 3.0 Spicy API, uncensored Seedance 3.0, Seedance 3.0 text to video, Seedance 3.0 image to video.</sub>
 
 ## License
 
